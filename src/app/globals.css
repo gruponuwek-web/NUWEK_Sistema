@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+/* ── Fuentes de Google ── */
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+/* ── Tokens del diseño Nuwek ── */
+:root {
+  --green:        #223c36;
+  --green-deep:   #16261f;
+  --yellow:       #F3DA5D;
+  --cream:        #F7F5EF;
+  --surface:      #ffffff;
+  --line:         #e4e0d4;
+  --muted:        #5f6f69;
+  --ink:          #1a2a26;
+  --ok:           #3f9d6d;
+  --warn:         #E0A93B;
+  --bad:          #C0553B;
+  --neutral:      #9aa39f;
+  --shadow-sm:    0 1px 2px rgba(34,60,54,.06), 0 4px 12px rgba(34,60,54,.06);
+  --shadow-md:    0 1px 2px rgba(34,60,54,.06), 0 8px 24px rgba(34,60,54,.08);
+
+  --background: var(--cream);
+  --foreground: var(--ink);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-green:      var(--green);
+  --color-green-deep: var(--green-deep);
+  --color-yellow:     var(--yellow);
+  --color-cream:      var(--cream);
+  --color-surface:    var(--surface);
+  --color-line:       var(--line);
+  --color-muted:      var(--muted);
+  --color-ink:        var(--ink);
+  --color-ok:         var(--ok);
+  --color-warn:       var(--warn);
+  --color-bad:        var(--bad);
+  --color-neutral:    var(--neutral);
+  --font-syne:        'Syne', system-ui, sans-serif;
+  --font-inter:       'Inter', system-ui, sans-serif;
+  --font-grotesk:     'Space Grotesk', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Inter', system-ui, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Syne', system-ui, sans-serif;
+  color: var(--green);
+  line-height: 1.1;
+}
+
+/* ── Utilitarios de tipografía Nuwek ── */
+.font-syne    { font-family: 'Syne', system-ui, sans-serif; }
+.font-grotesk { font-family: 'Space Grotesk', system-ui, sans-serif; }
+
+.eyebrow {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .18em;
+  font-size: .72rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.slash { color: var(--yellow); font-weight: 800; }
+
+/* ── Scrollbar sutil ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--neutral); }
+
+/* ── Animación de entrada suave ── */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in { animation: fade-in .2s ease-out; }
